@@ -90,8 +90,9 @@ window.COURSE = {
           ['送出後不能改品項', '沒有同意或條件不符，不能確認收案'],
           ['`Address` 值物件', '`FollowUpPeriod(start, end)`：改期就換一個新的值'],
         ],
-        code: { title: '收案卡自己守規則', lang: 'Python', text: 'from dataclasses import dataclass, field\n\nclass RuleViolation(Exception):\n    pass\n\n@dataclass\nclass Enrollment:\n    case_id: str\n    person_token: str\n    consent: bool\n    eligible: bool\n    status: str = "proposed"\n    events: list[str] = field(default_factory=list)\n\n    def confirm(self) -> None:\n        if self.status != "proposed":\n            raise RuleViolation("只有提出中的案子可以確認")\n        if not self.consent:\n            raise RuleViolation("還沒取得同意")\n        if not self.eligible:\n            raise RuleViolation("條件不符")\n        self.status = "confirmed"\n        self.events.append("EnrollmentConfirmed")' },
+        code: { title: '收案卡自己守規則', lang: 'Python', text: 'from dataclasses import dataclass, field\n\nclass RuleViolation(Exception):\n    pass\n\n@dataclass\nclass Enrollment:\n    case_id: str\n    person_token: str\n    consent: bool\n    eligible: bool\n    _status: str = field(default="proposed", init=False)\n    events: list[str] = field(default_factory=list, init=False)\n\n    @property\n    def status(self) -> str:  # 外面只能看，不能改\n        return self._status\n\n    def confirm(self) -> None:\n        if self._status != "proposed":\n            raise RuleViolation("只有提出中的案子可以確認")\n        if not self.consent:\n            raise RuleViolation("還沒取得同意")\n        if not self.eligible:\n            raise RuleViolation("條件不符")\n        self._status = "confirmed"\n        self.events.append("EnrollmentConfirmed")' },
         point: '一張收案卡守得住自己的規則，守不住「同一個人只能收一次」。那要跨紀錄檢查，第 4 集會處理。',
+        caution: '`card.status = "confirmed"` 會報錯，狀態要靠 `confirm()` 這類方法改。不過底線開頭的 `_status` 只是約定，直接改資料庫也繞得過，那一端要靠資料庫的約束與權限。',
       },
       task: {
         text: '把上面的 `Enrollment` 打一遍，再加上 `close(reason)`。每條規則都先寫會失敗的測試，再寫程式。',
