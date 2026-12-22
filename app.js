@@ -137,7 +137,7 @@
       const label = `<time>${mmss(t)}</time>${esc((v.titles && v.titles[i]) || '小節 ' + (i + 1))}`;
       return '<li>' + (IS_FILE ? `<a href="${url(t)}" target="_blank" rel="noopener">${label}</a>` : `<button type="button" data-play="${Math.round(t)}">${label}</button>`) + '</li>';
     }).join('')}</ol>` : '';
-    return `${wait}${tabs}${player}<div class="vlinks">${ext(url(0), '在 YouTube 開啟')}</div>${chap}`;
+    return `${wait}${tabs}${player}<div class="vlinks">${ext(url(0), '在 YouTube 開啟')}${v.k === 'own' && window.SERIES_PLAYLIST ? '　' + ext(window.SERIES_PLAYLIST, '整套播放清單') : ''}</div>${chap}`;
   }
   function play(e, t) {
     const list = videos(e), v = list.find(x => x.k === vsrc) || list[0], box = $('#player');
