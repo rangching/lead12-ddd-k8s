@@ -1,0 +1,12 @@
+{
+  "type": "ScreeningCompleted",
+  "schema_version": 1,
+  "event_id": "8f1c2f0e-5a3e-4d0b-9a57-2f6f0f3d7c11",
+  "occurred_at": "2027-03-06T02:20:00+00:00",
+  "data": {
+    "screening_id": "S-08",
+    "person_token": "P-08",
+    "site": "甲據點",
+    "needs_follow_up": true
+  }
+}

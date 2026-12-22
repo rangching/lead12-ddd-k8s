@@ -98,7 +98,7 @@
       <p>C-017 是一張虛構的社區三高收案卡。每一集都用它回答一個工作上會遇到的問題，並標出對應的職責。</p>
       <table class="cases"><thead><tr><th>集</th><th>營新案例</th><th>對應職責</th></tr></thead>${rows}</table></section>
     <section aria-labelledby="h-setup"><h2 id="h-setup">開始之前</h2><ol class="setup">${setup}</ol>
-      <p>動手做的程式是線上訂餐系統 ${ext(C.repo, 'FoodGo')}，每集都有起點與終點。逐步說明收在 ${ext(C.materials.url, `教材包（${C.materials.size}）`)}的 steps 資料夾。</p>
+      <p>練習程式放在 ${ext(`${C.repo}/tree/main/lab`, 'lab 資料夾')}，每集一個，用的都是同一份虛構的收案資料。第 1 集會帶你下載。</p>
       <p>同一個計畫的另外兩個自學網站：${ext('https://rangching.github.io/htsp-it-notes/', '深耕資訊自學站')}、${ext('https://rangching.github.io/htsp-team-relay/', '四個人，一根接力棒')}。</p></section>`;
   }
   function pace(s) {
@@ -116,31 +116,22 @@
   /* ---------- 單集 ---------- */
   const ytId = u => { const s = String(u || ''), m = s.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/|live\/)([\w-]{11})/); return m ? m[1] : /^[\w-]{11}$/.test(s) ? s : ''; };
   const mmss = t => { t = Math.round(t); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60); return (h ? h + ':' + L.pad(m) : m) + ':' + L.pad(t % 60); };
-  let vsrc = null; // 目前選的影片版本
-  function videos(e) {
-    const own = window.VIDEO_LINKS['u' + L.pad(e.no)] || {}, food = window.FOODGO_VIDEOS[ep2(e.no)];
-    const list = [];
-    if (ytId(own.youtube)) list.push({ k: 'own', name: '營新案例版', ...own, id: ytId(own.youtube) });
-    if (food) list.push({ k: 'food', name: 'FoodGo 通用版', ...food, id: ytId(food.youtube) });
-    return list;
-  }
+  const video = e => { const v = window.VIDEO_LINKS['u' + L.pad(e.no)] || {}, id = ytId(v.youtube); return id ? { ...v, id } : null; };
   function videoHTML(e) {
-    const list = videos(e), hasOwn = list.some(v => v.k === 'own'), v = list.find(x => x.k === vsrc) || list[0];
-    const tabs = hasOwn && list.length > 1 ? `<div class="tabs" role="group" aria-label="選擇影片版本">${list.map(x => `<button type="button" data-vsrc="${x.k}" aria-pressed="${x === v}">${x.name}</button>`).join('')}</div>` : '';
-    const wait = hasOwn ? '' : `<p class="making"><span class="tag">製作中</span>營新案例版的影片上架後會放在這裡。現在先看 FoodGo 通用版，觀念和步驟相同。</p>`;
-    if (!v) return wait;
+    const v = video(e);
+    if (!v) return '<p class="making"><span class="tag">製作中</span>這一集的影片上架後會放在這裡。可以先看下面的案例，再動手做。</p>';
     const url = t => `https://www.youtube.com/watch?v=${v.id}${t ? '&t=' + Math.round(t) + 's' : ''}`;
-    const face = `${trace(e.no, { p: 1, qrs: 1, t: 1, u: 1 })}<span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>播放${/^\w/.test(v.name) ? ' ' : ''}${v.name}${v.duration ? `<span class="num">${esc(v.duration)}</span>` : ''}</span>`;
+    const face = `${trace(e.no, { p: 1, qrs: 1, t: 1, u: 1 })}<span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>播放影片${v.duration ? `<span class="num">${esc(v.duration)}</span>` : ''}</span>`;
     const player = IS_FILE ? `<a class="player" id="player" href="${url(0)}" target="_blank" rel="noopener">${face}</a>` : `<button type="button" class="player" id="player" data-play="0" data-k="play">${face}</button>`;
     const secs = Array.isArray(v.sections) ? v.sections : [];
     const chap = secs.length ? `<ol class="chap">${secs.map((t, i) => {
       const label = `<time>${mmss(t)}</time>${esc((v.titles && v.titles[i]) || '小節 ' + (i + 1))}`;
       return '<li>' + (IS_FILE ? `<a href="${url(t)}" target="_blank" rel="noopener">${label}</a>` : `<button type="button" data-play="${Math.round(t)}">${label}</button>`) + '</li>';
     }).join('')}</ol>` : '';
-    return `${wait}${tabs}${player}<div class="vlinks">${ext(url(0), '在 YouTube 開啟')}${v.k === 'own' && window.SERIES_PLAYLIST ? '　' + ext(window.SERIES_PLAYLIST, '整套播放清單') : ''}</div>${chap}`;
+    return `${player}<div class="vlinks">${ext(url(0), '在 YouTube 開啟')}${window.SERIES_PLAYLIST ? '　' + ext(window.SERIES_PLAYLIST, '整套播放清單') : ''}</div>${chap}`;
   }
   function play(e, t) {
-    const list = videos(e), v = list.find(x => x.k === vsrc) || list[0], box = $('#player');
+    const v = video(e), box = $('#player');
     const f = document.createElement('iframe');
     f.id = 'player'; f.className = 'player'; f.title = `第 ${e.no} 集影片：${e.title}`;
     f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
@@ -172,11 +163,27 @@
           : `<button type="button" class="btn2" data-open="${i}" data-k="q${i}open">看解答</button>`) + '</li>';
     }).join('');
   }
+  /* 動手與測試：指令、改哪一行、會看到什麼，都來自 content.js 的 lab，由 tools/check_lab.py 實際執行核對 */
+  function labHTML(e) {
+    const l = e.lab, id = ep2(e.no), d = l.edit, lang = d.file.split('/').pop();
+    const start = e.no === 1 ? [`git clone ${C.repo}.git`, 'cp -R lead12-ddd-k8s/lab my-lab', 'cd my-lab', 'uv sync'].join('\n') : 'cd my-lab';
+    const test = `uv run pytest ${id} -q`;
+    return `<section aria-labelledby="h-code"><h2 id="h-code">動手與測試</h2>
+          <p>${e.no === 1 ? '先下載練習程式，複製一份來改，原本那份留著對照：' : `打開終端機，回到你的練習資料夾。還沒下載的話，先照<a href="#/ep/1">第 1 集</a>做一次：`}</p>${codeBox(start, '', '終端機')}
+          ${l.prep ? `<h3>先把環境打開</h3>${l.note ? `<p class="caution"><strong>注意：</strong>${fmt(l.note)}</p>` : ''}${codeBox(l.prep, '', '終端機')}` : ''}
+          <h3>跑一次</h3>${codeBox(l.run, '', '終端機')}<p>會看到：</p>${codeBox(l.see, '', '輸出')}
+          <p>打開這些檔案，找出是哪幾行做到的：${l.read.map(f => ext(`${C.repo}/blob/main/lab/${f}`, `<code>${esc(f)}</code>`)).join('、')}。</p>
+          <h3>故意弄壞它</h3><p>${fmt(d.why)}。在 <code>${esc(d.file)}</code> 找到這一段${d.to ? '' : '，刪掉它'}：</p>${codeBox(d.from.replace(/^\n|\n$/g, ''), '', lang)}
+          ${d.to ? `<p>改成：</p>${codeBox(d.to.replace(/\n$/, ''), '', lang)}` : ''}${d.then ? `<p>套用修改：</p>${codeBox(d.then, '', '終端機')}` : ''}
+          <p>存檔後執行測試，會有 ${d.fails} 個失敗。${fmt(d.red)}</p>${codeBox(test, '', '終端機')}
+          <h3>改回來，再測一次</h3><p>把剛才的修改復原${d.then ? '並重新套用' : ''}，再執行同一行測試。看到 <code>${l.pass} passed</code>，就可以勾「測試」。${l.prep || e.no === 11 ? '出現 skipped 表示環境還沒打開，測試沒有真的跑。' : ''}</p>
+          ${l.clean ? `<p>練習完可以關掉：</p>${codeBox(l.clean, '', '終端機')}` : ''}
+          <p>改亂了，就從下載的 <code>lead12-ddd-k8s/lab/${id}</code> 再複製一份過來。</p></section>`;
+  }
   let openQ = new Set();
   function episode(e, s) {
-    openQ = new Set(); vsrc = null;
+    openQ = new Set();
     const c = e.case, id = ep2(e.no), p = C.parts[e.part - 1];
-    const cmds = (e.no === 1 ? [`git clone ${C.repo}.git`, 'cd foodgo', 'git checkout ep01-start'] : ['cd foodgo', 'git stash -u', `git checkout ${id}-start`, 'uv sync']).join('\n');
     const refs = e.refs.map(r => RES[r]).map(r => `<li>${ext(r.url, esc(r.name))}<span class="sub">${esc(r.desc)}</span></li>`).join('');
     const prev = C.episodes[e.no - 2], nx = C.episodes[e.no];
     return `
@@ -185,24 +192,21 @@
     <div class="ep">
       <div class="ep-a">
         <section aria-label="影片" id="video">${videoHTML(e)}</section>
-        <section aria-labelledby="h-goal"><h2 id="h-goal">這一集要做到什麼</h2><p>${fmt(e.goal)}</p>
+        <section aria-labelledby="h-goal"><h2 id="h-goal">這一集要做到什麼</h2><p>${fmt(e.goal)}</p><p>影片會講這些觀念，再加上練習裡要動手的部分：</p>
           <ol class="steps">${e.steps.map(x => `<li>${fmt(x)}</li>`).join('')}</ol>
           <p><strong>做完會有：</strong>${fmt(e.output)}。</p><p><strong>還有力氣可以加練：</strong>${fmt(e.extra)}</p></section>
         <section aria-labelledby="h-case" class="case"><h2 id="h-case">營新案例：${esc(c.title)}</h2>
           <p class="sub">對應職責：${esc(c.duty)}。以下是虛構的教學示意。</p><p>${fmt(c.scene)}</p>
-          ${table({ title: '課程和案例對照', head: ['FoodGo 裡', '營新案例裡'], rows: c.map })}
+          ${table({ title: '觀念和案例對照', head: ['觀念', '在營新案例裡'], rows: c.map })}
           ${c.table ? table(c.table) : ''}${codeBox(c.code.text, c.code.title, c.code.lang)}
-          <p class="point">${fmt(c.point)}</p>${c.caution ? `<p class="caution"><strong>注意：</strong>${fmt(c.caution)}</p>` : ''}
-          <h3>換你做</h3><p>${fmt(e.task.text)}</p><p>做到這些，就可以勾「用上」：</p><ul>${e.task.done.map(x => `<li>${fmt(x)}</li>`).join('')}</ul></section>
+          <p class="point">${fmt(c.point)}</p>${c.caution ? `<p class="caution"><strong>注意：</strong>${fmt(c.caution)}</p>` : ''}</section>
       </div>
       <aside class="ep-side" aria-label="這一集的進度"><div class="side-in"><div id="checks">${checks(e, s)}</div></div></aside>
       <div class="ep-b">
         <section aria-labelledby="h-quiz"><h2 id="h-quiz">自我檢核</h2><p>先用自己的話回答，再看解答。</p><ol class="quiz" id="quiz">${quizHTML(e, s)}</ol></section>
+        ${labHTML(e)}
+        <section aria-labelledby="h-task"><h2 id="h-task">換你做</h2><p>${fmt(e.task.text)}</p><p>做到這些，就可以勾「用上」：</p><ul>${e.task.done.map(x => `<li>${fmt(x)}</li>`).join('')}</ul></section>
         <section><h2><label for="note">我的筆記</label></h2><textarea id="note" rows="5" placeholder="卡在哪裡、怎麼解決、想再查什麼。請不要輸入病人資料。">${esc(L.note(e.no))}</textarea><p class="sub" id="note-s" role="status">自動存在這個瀏覽器，會印在學習報告上</p></section>
-        <section aria-labelledby="h-code"><h2 id="h-code">範例程式</h2><p>切到這一集的起點，再跟著影片做${e.no === 1 ? '' : '。<code>git stash -u</code> 會先收起上一集的修改；沒有修改時會顯示 No local changes to save，可以忽略'}：</p>${codeBox(cmds, '', '終端機')}
-          <p>${e.no === 1 ? '做完後' : '起點的測試會失敗，這是正常的。做完後'}執行 <code>uv run pytest tests/${id} -q</code>，全部通過就完成了。${e.no < 4 ? '' : '出現 skipped 表示整合測試沒跑，請先開 Docker 並啟動本集的服務，再測一次。'}</p>
-          <p>卡住時，先用 <code>git stash -u</code> 收起你的修改（<code>-u</code> 會連新增的檔案一起收），再用 <code>git checkout ${id}-end</code> 對照完成版。要接著做，就執行 <code>git checkout ${id}-start</code>，再執行 <code>git stash pop</code>。如果剛才顯示 No local changes to save，就不用執行 <code>git stash pop</code>。</p>
-          <ul class="links"><li>${ext(`${C.repo}/tree/${id}-start`, '起點程式')}</li><li>${ext(`${C.repo}/tree/${id}-end`, '完成版程式')}</li><li>${ext(`${C.repo}/compare/${id}-start...${id}-end`, '這一集改了什麼')}</li><li>${ext(C.materials.url, `逐步說明（教材包裡的 ${id}.md）`)}</li></ul></section>
         <section aria-labelledby="h-refs"><h2 id="h-refs">本集官方文件</h2><ul class="refs">${refs}</ul><p><a href="#/docs">看全部文件</a></p></section>
         <nav class="pn" aria-label="上一集與下一集">${prev ? `<a href="#/ep/${prev.no}">上一集：${esc(prev.title)}</a>` : '<span></span>'}${nx ? `<a href="#/ep/${nx.no}">下一集：${esc(nx.title)}</a>` : ''}</nav>
       </div>
@@ -324,7 +328,6 @@
     const d = b.dataset, e = cur.ep;
     if (d.pace) { act(() => L.setPref('target', L.state().target + +d.pace)); keepFocus(() => { $('.pace').outerHTML = pace(L.state()); }); }
     else if (d.play !== undefined) play(e, +d.play);
-    else if (d.vsrc) { vsrc = d.vsrc; $('#video').innerHTML = videoHTML(e); $(`[data-vsrc="${vsrc}"]`).focus(); }
     else if (d.wave) {
       const on = act(() => L.toggle(e.no, d.wave)), w = C.waves.find(x => x.id === d.wave), n = L.state().count(e.no);
       redrawChecks(on); say(`${on ? '完成' : '取消'}「${w.name}」，這一集 ${n}／4 關`);

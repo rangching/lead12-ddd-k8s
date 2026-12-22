@@ -1,0 +1,10 @@
+[importlinter]
+root_package = htsp
+
+[importlinter:contract:contexts]
+name = 社區、臨床、管考彼此獨立
+type = independence
+modules =
+    htsp.community
+    htsp.followup
+    htsp.reporting
