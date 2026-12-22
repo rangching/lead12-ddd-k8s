@@ -51,7 +51,7 @@
     });
     return `<svg class="trace rhythm" viewBox="0 0 ${14 * w} 62" preserveAspectRatio="none" aria-hidden="true"><path class="on" d="${d}"/></svg>`;
   }
-  const RING = '<svg class="ring" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path d="M38 9C120 1 226 2 272 8c26 4 26 30 24 56-2 36-8 48-54 52-78 5-160 4-208-1C6 111 3 90 4 58 5 24 14 10 66 4"/></svg>';
+  const RING = '<svg class="ring" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path d="M30 6C120-1 226 0 274 6c25 4 24 32 22 58-2 36-8 48-54 52-78 5-160 4-208-1C4 111 1 90 1 58 1 26 0 8 58 1"/></svg>';
 
   function sheet(s, linked = true) {
     const cells = C.episodes.map(e => {
@@ -102,7 +102,7 @@
       <p>同一個計畫的另外兩個自學網站：${ext('https://rangching.github.io/htsp-it-notes/', '深耕資訊自學站')}、${ext('https://rangching.github.io/htsp-team-relay/', '四個人，一根接力棒')}。</p></section>`;
   }
   function pace(s) {
-    return `<div class="pace"><p>每週完成 <span class="stepper"><button type="button" data-pace="-1" data-k="pace-" aria-label="每週少一關"${s.target <= 1 ? ' disabled' : ''}>−</button><b class="num" aria-live="polite">${s.target}</b><button type="button" data-pace="1" data-k="pace+" aria-label="每週多一關"${s.target >= 28 ? ' disabled' : ''}>＋</button></span> 關</p>
+    return `<div class="pace"><p>每週完成 <span class="stepper"><button type="button" data-pace="-1" data-k="pace-" aria-label="每週少一關"${s.target <= 1 ? ' aria-disabled="true"' : ''}>−</button><b class="num" aria-live="polite">${s.target}</b><button type="button" data-pace="1" data-k="pace+" aria-label="每週多一關"${s.target >= 28 ? ' aria-disabled="true"' : ''}>＋</button></span> 關</p>
       <p class="pen pace-e">${s.left ? `照這個步調，${dateFull(s.eta)}完成` : '12 集都完成了'}</p>
       <p class="sub">本週已完成 ${s.week} 關，還剩 ${s.left} 關。漏了一週也沒關係，日期會自己重算。</p></div>`;
   }
@@ -168,7 +168,7 @@
     return e.quiz.map((q, i) => {
       const r = s.quiz[e.no][i], o = open.has(i);
       return `<li><p class="q">${fmt(q.q)}${r === false ? '<span class="pen">要再看</span>' : r ? '<span class="pen">答對了</span>' : ''}</p>` +
-        (o ? `<div class="ans"><p>${fmt(q.a)}</p><button type="button" class="btn2" data-quiz="${i}" data-ok="1" data-k="q${i}ok">我答對了</button><button type="button" class="btn2" data-quiz="${i}" data-ok="0" data-k="q${i}no">要再看</button></div>`
+        (o ? `<div class="ans"><p tabindex="-1" id="ans-${i}">${fmt(q.a)}</p><button type="button" class="btn2" data-quiz="${i}" data-ok="1" data-k="q${i}ok">我答對了</button><button type="button" class="btn2" data-quiz="${i}" data-ok="0" data-k="q${i}no">要再看</button></div>`
           : `<button type="button" class="btn2" data-open="${i}" data-k="q${i}open">看解答</button>`) + '</li>';
     }).join('');
   }
@@ -201,7 +201,7 @@
         <section><h2><label for="note">我的筆記</label></h2><textarea id="note" rows="5" placeholder="卡在哪裡、怎麼解決、想再查什麼。請不要輸入病人資料。">${esc(L.note(e.no))}</textarea><p class="sub" id="note-s" role="status">自動存在這個瀏覽器，會印在學習報告上</p></section>
         <section aria-labelledby="h-code"><h2 id="h-code">範例程式</h2><p>切到這一集的起點，再跟著影片做${e.no === 1 ? '' : '。<code>git stash -u</code> 會先收起上一集的修改；沒有修改時會顯示 No local changes to save，可以忽略'}：</p>${codeBox(cmds, '', '終端機')}
           <p>${e.no === 1 ? '做完後' : '起點的測試會失敗，這是正常的。做完後'}執行 <code>uv run pytest tests/${id} -q</code>，全部通過就完成了。${e.no < 4 ? '' : '出現 skipped 表示整合測試沒跑，請先開 Docker 並啟動本集的服務，再測一次。'}</p>
-          <p>卡住時，先用 <code>git stash -u</code> 收起你的修改（<code>-u</code> 會連新增的檔案一起收），再用 <code>git checkout ${id}-end</code> 對照完成版。要接著做，就執行 <code>git checkout ${id}-start</code>，再執行 <code>git stash pop</code>。</p>
+          <p>卡住時，先用 <code>git stash -u</code> 收起你的修改（<code>-u</code> 會連新增的檔案一起收），再用 <code>git checkout ${id}-end</code> 對照完成版。要接著做，就執行 <code>git checkout ${id}-start</code>，再執行 <code>git stash pop</code>。如果剛才顯示 No local changes to save，就不用執行 <code>git stash pop</code>。</p>
           <ul class="links"><li>${ext(`${C.repo}/tree/${id}-start`, '起點程式')}</li><li>${ext(`${C.repo}/tree/${id}-end`, '完成版程式')}</li><li>${ext(`${C.repo}/compare/${id}-start...${id}-end`, '這一集改了什麼')}</li><li>${ext(C.materials.url, `逐步說明（教材包裡的 ${id}.md）`)}</li></ul></section>
         <section aria-labelledby="h-refs"><h2 id="h-refs">本集官方文件</h2><ul class="refs">${refs}</ul><p><a href="#/docs">看全部文件</a></p></section>
         <nav class="pn" aria-label="上一集與下一集">${prev ? `<a href="#/ep/${prev.no}">上一集：${esc(prev.title)}</a>` : '<span></span>'}${nx ? `<a href="#/ep/${nx.no}">下一集：${esc(nx.title)}</a>` : ''}</nav>
@@ -249,15 +249,17 @@
     ${s.blocks.length ? `<section><h2>還卡住的地方</h2><ul>${s.blocks.map(b => `<li>第 ${b.ep.no} 集・${b.wave.name}：${esc(b.why || '還沒寫原因')}</li>`).join('')}</ul></section>` : ''}
     <section class="noprint" aria-labelledby="h-bk"><h2 id="h-bk">備份與還原</h2>
       <p>進度只存在這台裝置的這個瀏覽器。換電腦或清除瀏覽資料前，先存一份備份。</p>
-      <div class="bk"><button type="button" class="btn2" id="bk-save">下載備份檔</button><button type="button" class="btn2" id="bk-copy">複製備份文字</button><label class="btn2" for="bk-file">從備份檔還原</label><input type="file" id="bk-file" accept=".json,application/json" class="sr"><button type="button" class="btn2" id="bk-reset">清除全部進度</button></div>
+      <div class="bk"><button type="button" class="btn2" id="bk-save">下載備份檔</button><button type="button" class="btn2" id="bk-copy">複製備份文字</button><input type="file" id="bk-file" accept=".json,application/json" class="sr"><label class="btn2" for="bk-file">從備份檔還原</label><button type="button" class="btn2" id="bk-reset">清除全部進度</button></div>
       <label class="nl" for="bk-text">或把備份文字貼在這裡</label><textarea id="bk-text" rows="3"></textarea><button type="button" class="btn2" id="bk-paste">用貼上的文字還原</button>
       <p id="bk-msg" class="pen" role="status"></p></section>`;
   }
   function bindReport() {
     const msg = t => { $('#bk-msg').textContent = t; };
     const restore = text => {
-      if (L.state().total && !confirm('還原後，目前這個瀏覽器的進度與筆記會被備份內容取代。要繼續嗎？')) return;
-      try { const n = L.importText(text); msgAfter(`已還原 ${n} 筆紀錄。`); } catch (e) { msg(e.message); }
+      let b; try { b = L.readBackup(text); } catch (e) { msg(e.message); return; }
+      const what = `${b.events.length} 筆紀錄、${b.noteCount} 集筆記`;
+      if (L.hasData() && !confirm(`這份備份有 ${what}。還原後，會取代這個瀏覽器目前的進度與筆記。要繼續嗎？`)) return;
+      L.restore(b); msgAfter(`已還原 ${what}。`);
     };
     const msgAfter = t => { render(false); $('#bk-msg').textContent = t; };
     $('#print').onclick = () => print();
@@ -294,18 +296,31 @@
     if (move) { scrollTo(0, 0); main.focus({ preventScroll: true }); }
   }
   const keepFocus = fn => { const k = document.activeElement && document.activeElement.dataset.k; fn(); if (k) { const el = $(`[data-k="${k}"]`); if (el) el.focus({ preventScroll: true }); } };
-  const redrawChecks = draw => keepFocus(() => { $('#checks').innerHTML = checks(cur.ep, L.state(), draw); });
+  // 卡住表單：重畫時保留打到一半的文字；Esc 或「取消」可以關掉
+  function openStuck(w, text = '') {
+    const b = $(`[data-stuck="${w}"]`); if (!b) return null;
+    const li = b.closest('li'); b.hidden = true;
+    li.insertAdjacentHTML('beforeend', `<form class="sf" data-w="${w}"><label>卡在哪裡？<input maxlength="200" data-k="sf" placeholder="例如 docker compose 起不來"></label><button class="btn2">記下來</button><button type="button" class="txt" data-sfx>取消</button></form>`);
+    const i = $('input', li); i.value = text; return i;
+  }
+  function closeStuck(f) { const b = $(`[data-stuck="${f.dataset.w}"]`); f.remove(); if (b) { b.hidden = false; b.focus({ preventScroll: true }); } }
+  const redrawChecks = draw => keepFocus(() => {
+    const open = $$('.sf').map(f => [f.dataset.w, $('input', f).value]);
+    $('#checks').innerHTML = checks(cur.ep, L.state(), draw); open.forEach(x => openStuck(...x));
+  });
   const redrawQuiz = () => keepFocus(() => { $('#quiz').innerHTML = quizHTML(cur.ep, L.state(), openQ); });
 
   let own = false; // 自己觸發的更新由各動作重畫，這裡只處理其他分頁的變更
   const act = fn => { own = true; try { return fn(); } finally { own = false; } };
+  const syncWarn = () => { $('#storage-warn').hidden = L.storageOK; };
   L.subscribe(() => {
+    syncWarn();
     if (own || !cur) return;
     if (cur.v === 'ep') { redrawChecks(false); redrawQuiz(); } else if (cur.v === 'home') keepFocus(() => render(false));
   });
 
   main.addEventListener('click', ev => {
-    const b = ev.target.closest('button'); if (!b) return;
+    const b = ev.target.closest('button'); if (!b || b.getAttribute('aria-disabled') === 'true') return;
     const d = b.dataset, e = cur.ep;
     if (d.pace) { act(() => L.setPref('target', L.state().target + +d.pace)); keepFocus(() => { $('.pace').outerHTML = pace(L.state()); }); }
     else if (d.play !== undefined) play(e, +d.play);
@@ -314,11 +329,10 @@
       const on = act(() => L.toggle(e.no, d.wave)), w = C.waves.find(x => x.id === d.wave), n = L.state().count(e.no);
       redrawChecks(on); say(`${on ? '完成' : '取消'}「${w.name}」，這一集 ${n}／4 關`);
     } else if (d.stuck) {
-      const li = b.closest('li'); b.remove();
-      li.insertAdjacentHTML('beforeend', `<form class="sf" data-w="${d.stuck}"><label>卡在哪裡？<input maxlength="200" placeholder="例如 docker compose 起不來"></label><button class="btn2">記下來</button></form>`);
-      $('input', li).focus();
-    } else if (d.unstuck) { act(() => L.unstuck(e.no, d.unstuck)); redrawChecks(false); say('已從卡住清單移除'); }
-    else if (d.open) { openQ.add(+d.open); redrawQuiz(); const f = $(`[data-k="q${d.open}ok"]`); if (f) f.focus({ preventScroll: true }); }
+      const f = $('.sf'); if (f) closeStuck(f);
+      openStuck(d.stuck).focus();
+    } else if (d.sfx !== undefined) closeStuck(b.closest('.sf')); else if (d.unstuck) { act(() => L.unstuck(e.no, d.unstuck)); redrawChecks(false); say('已從卡住清單移除'); }
+    else if (d.open) { openQ.add(+d.open); redrawQuiz(); $('#ans-' + d.open).focus({ preventScroll: true }); }
     else if (d.quiz) { act(() => L.quiz(e.no, +d.quiz, d.ok === '1')); redrawQuiz(); say(d.ok === '1' ? '已記為答對' : '已加入要再看的清單'); }
     else if (d.copy !== undefined) {
       const t = $('code', b.closest('.code')).textContent, done = m => { b.textContent = m; setTimeout(() => { b.textContent = '複製'; }, 1600); };
@@ -330,13 +344,15 @@
   main.addEventListener('submit', ev => {
     ev.preventDefault();
     const f = ev.target.closest('.sf'); if (!f) return;
-    act(() => L.stuck(cur.ep.no, f.dataset.w, $('input', f).value.trim())); redrawChecks(false);
+    const why = $('input', f).value.trim(); f.remove();
+    act(() => L.stuck(cur.ep.no, f.dataset.w, why)); redrawChecks(false);
     const el = $(`[data-k="s-${f.dataset.w}"]`); if (el) el.focus({ preventScroll: true }); say('已加入卡住清單');
   });
+  main.addEventListener('keydown', ev => { const f = ev.key === 'Escape' && ev.target.closest('.sf'); if (f) closeStuck(f); });
   let nt;
   main.addEventListener('input', ev => {
     const t = ev.target;
-    if (t.id === 'note') { L.setNote(cur.ep.no, t.value); clearTimeout(nt); nt = setTimeout(() => { const n = $('#note-s'); if (n) n.textContent = L.storageOK ? '已儲存' : '沒有存起來，請先複製備份'; }, 400); }
+    if (t.id === 'note') { L.setNote(cur.ep.no, t.value); syncWarn(); clearTimeout(nt); nt = setTimeout(() => { const n = $('#note-s'); if (n) n.textContent = L.storageOK ? '已儲存' : '沒有存起來，請先複製備份'; }, 400); }
     else if (t.id === 'f-q') { F.q = t.value; docsList(); }
     else if (t.id === 'f-cat') { F.cat = t.value; docsList(); }
     else if (t.id === 'f-ep') { F.ep = t.value; docsList(); }

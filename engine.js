@@ -19,6 +19,7 @@
       const v = JSON.parse(localStorage.getItem(K[name]) || 'null');
       if (name === 'events' ? Array.isArray(v) : isObj(v)) mem[name] = v;
       else if (v === null) mem[name] = name === 'events' ? [] : {};
+      if (name === 'events') mem.events = mem.events.map(clean).filter(Boolean); // 壞掉的紀錄略過，畫面才開得起來
     } catch (e) { /* 內容壞掉就沿用記憶體裡的 */ }
     return mem[name];
   }
@@ -109,16 +110,19 @@
     exportText() {
       return JSON.stringify({ app: 'lead12', v: 1, exportedAt: new Date().toISOString(), events: load('events'), notes: load('notes'), prefs: load('prefs') }, null, 1);
     },
-    importText(text) {
+    // 有任何紀錄或筆記，還原前就要先問
+    hasData: () => load('events').length > 0 || Object.values(load('notes')).some(v => String(v).trim()),
+    readBackup(text) {
       let d; try { d = JSON.parse(text); } catch (e) { throw new Error('讀不懂這份內容，請確認貼上的是完整的備份。'); }
       if (!isObj(d) || d.app !== 'lead12' || !Array.isArray(d.events)) throw new Error('這不是「十二導程」的進度備份。');
       const ev = d.events.map(clean).filter(Boolean).sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0));
       const notes = {};
       C.episodes.forEach(e => { if (isObj(d.notes) && typeof d.notes[e.no] === 'string') notes[e.no] = d.notes[e.no]; });
-      mem.events = ev; mem.notes = notes; mem.prefs = isObj(d.prefs) && d.prefs.target ? { target: Number(d.prefs.target) || 4 } : {};
-      save('events'); save('notes'); save('prefs'); emit();
-      return ev.length;
+      const n = Object.values(notes).filter(v => v.trim()).length;
+      if (!ev.length && !n) throw new Error('這份備份沒有可以還原的紀錄或筆記，目前的進度沒有變動。');
+      return { events: ev, notes, prefs: isObj(d.prefs) && d.prefs.target ? { target: Number(d.prefs.target) || 4 } : {}, noteCount: n };
     },
+    restore(b) { mem.events = b.events; mem.notes = b.notes; mem.prefs = b.prefs; save('events'); save('notes'); save('prefs'); emit(); },
     reset() { mem.events = []; mem.notes = {}; mem.prefs = {}; save('events'); save('notes'); save('prefs'); emit(); },
     subscribe(f) { subs.push(f); },
   };
