@@ -8,23 +8,23 @@
 window.SERIES_PLAYLIST = "";
 window.SERIES_TRAILER = "";
 
-/* 營新案例版（製作中） */
+/* 營新案例版（不公開，有連結就能看） */
 window.VIDEO_LINKS = {
-  u01: { youtube: "", mp4: "", duration: "", sections: null, titles: null, noVoice: "", short: "" },
-  u02: { youtube: "", mp4: "", duration: "", sections: null, titles: null, noVoice: "", short: "" },
-  u03: { youtube: "", mp4: "", duration: "", sections: null, titles: null, noVoice: "", short: "" },
-  u04: { youtube: "", mp4: "", duration: "", sections: null, titles: null, noVoice: "", short: "" },
-  u05: { youtube: "", mp4: "", duration: "", sections: null, titles: null, noVoice: "", short: "" },
-  u06: { youtube: "", mp4: "", duration: "", sections: null, titles: null, noVoice: "", short: "" },
-  u07: { youtube: "", mp4: "", duration: "", sections: null, titles: null, noVoice: "", short: "" },
-  u08: { youtube: "", mp4: "", duration: "", sections: null, titles: null, noVoice: "", short: "" },
-  u09: { youtube: "", mp4: "", duration: "", sections: null, titles: null, noVoice: "", short: "" },
-  u10: { youtube: "", mp4: "", duration: "", sections: null, titles: null, noVoice: "", short: "" },
-  u11: { youtube: "", mp4: "", duration: "", sections: null, titles: null, noVoice: "", short: "" },
-  u12: { youtube: "", mp4: "", duration: "", sections: null, titles: null, noVoice: "", short: "" }
+  u01: { youtube: "xJw-bRTJUfw", mp4: "", duration: "12:19", sections: [12, 107, 224, 286, 385, 483, 564, 666], titles: ["同一張卡，三扇門", "六個詞，先說清楚", "力氣該放在哪裡", "把故事貼成時間軸", "三個抽屜，一條界線", "動手：把事件寫成程式", "動手：讓越界會失敗", "帶回去用"], noVoice: "", short: "" },
+  u02: { youtube: "xLZEwcHwuWo", mp4: "", duration: "12:17", sections: [12, 78, 165, 241, 366, 441, 516, 606], titles: ["規則為什麼被繞過", "先把規則寫成一句話", "規則寫在外面會怎樣", "只有一道門的藥櫃", "動手：先紅再綠", "認編號，還是看內容", "結案、便條和病歷架", "故意拿掉一條規則"], noVoice: "", short: "" },
+  u03: { youtube: "HOECA8dsBQM", mp4: "", duration: "13:15", sections: [12, 95, 156, 304, 385, 461, 525, 660], titles: ["一通電話，一則廣播", "先有人收，才談通知", "一節壞掉，整排停擺", "公告要寫得大家都懂", "交給匯流排轉送", "出門前，先翻譯", "通知壞了，登錄照常", "故意弄壞，看它變紅"], noVoice: "", short: "" },
+  u04: { youtube: "8X7I_Hc3QDk", mp4: "", duration: "12:16", sections: [12, 68, 186, 262, 338, 441, 507, 636], titles: ["數字多了一個人", "事件走的是氣送管", "是塞車，還是弄丟", "存好了，卻沒送出去", "先放進寄件匣", "同一則，只算一次", "兩張卡，同一個人", "三個會當機的位置"], noVoice: "", short: "" },
+  u05: { youtube: "WRnYigTjR2I", mp4: "", duration: "14:10", sections: [12, 80, 166, 249, 395, 473, 555, 697], titles: ["半年後，有人問這個數字", "白板只留最後一列", "把發生過的事，一筆一筆留下", "疊起來，就是現況", "事件怎麼存：只能往後加", "兩個人同時按下結案", "代價，和不該用的時候", "一筆一筆，回答 5 人"], noVoice: "", short: "" },
+  u06: { youtube: "2aa7yOSoDn4", mp4: "", duration: "13:04", sections: [12, 80, 199, 282, 448, 540, 621, 697], titles: ["第一季為什麼是 5 人？", "每個動作都留一筆", "重播，算回現況", "把日期轉回 3 月 31 日", "兩個人同時改", "快照：從中途接著算", "發生日和登錄日", "換你重算一次"], noVoice: "", short: "" },
+  u07: { youtube: "H-2F4e96wFs", mp4: "", duration: "13:34", sections: [12, 79, 161, 269, 362, 545, 621, 716], titles: ["一張卡，三件事", "先問一輪，再一起提交", "協調者不見了", "各自完成，錯了再補", "聽到公告就接手", "晚十秒，算錯嗎？", "沒有人聽的公告", "怎麼選，換你畫"], noVoice: "", short: "" },
+  u08: { youtube: "xScp1GGVQyQ", mp4: "", duration: "11:57", sections: [12, 84, 171, 260, 354, 434, 520, 618], titles: ["他撤回同意了", "換一個人指揮", "補償不是復原鍵", "誰該插隊第一", "倒著走回去", "沒有回應怎麼辦", "連補償也失敗", "走到哪、誰處理過"], noVoice: "", short: "" },
+  u09: { youtube: "5awIJrTLv3c", mp4: "", duration: "13:41", sections: [12, 80, 167, 283, 383, 469, 541, 723], titles: ["儀表板壞了，資料還在嗎？", "寫的人和看的人，要的不一樣", "為畫面排一張表", "投影：一筆事件，改一次畫面", "剛存好，畫面還是舊的", "出錯時，畫面要說實話", "砍掉，重建，比對", "動手做，用測試守住"], noVoice: "", short: "" },
+  u10: { youtube: "38VofqjF4V4", mp4: "", duration: "12:13", sections: [12, 92, 176, 257, 343, 451, 553, 644], titles: ["拆得越細，就越好嗎？", "同一棟樓，先把牆砌好", "一個服務，就是一個程序", "沿著邊界拆開", "一條紀錄，穿過全部", "四個問題，都答「是」才考慮拆", "先不拆，邊界照樣守得住", "換你動手"], noVoice: "", short: "" },
+  u11: { youtube: "9_W2EuAfQGY", mp4: "", duration: "13:32", sections: [12, 91, 198, 322, 397, 512, 613, 707], titles: ["在我電腦上明明可以", "打開一個器械包", "刪掉了，為什麼還在", "先全部不放", "只遞出需要的", "一個包，五個容器", "還活著，不等於健康", "出貨前的三分鐘"], noVoice: "", short: "" },
+  u12: { youtube: "BnBCdDn3QSI", mp4: "", duration: "12:20", sections: [12, 55, 142, 242, 348, 423, 508, 648], titles: ["半夜兩點，誰起床？", "想要幾份，現在幾份", "砍掉一份，會怎樣？", "線還在跳，工作卻停了", "整台主機斷電", "它救不了的事", "寫一頁，決定要不要", "十二格，一條心跳"], noVoice: "", short: "" }
 };
 
-/* FoodGo 通用版（已上架）：營新版上架前先看這一套 */
+/* FoodGo 通用版（已上架）：同一套觀念的另一個案例 */
 window.FOODGO_VIDEOS = {
   ep01: { youtube: "KzpBcEHICy4", duration: "13:04", sections: [0,122,197,262,343,424,591,735],
     titles: ["同一張訂單，三種眼光","通用語言","子領域：力氣花在哪","Event Storming","限界上下文與 Context Map","動手：把邊界寫成程式","讓越界變成紅燈","回顧與練習"] },
