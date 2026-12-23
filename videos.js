@@ -5,7 +5,7 @@
    sections 是每個小節開始的秒數，titles 是小節名稱，兩個可以都不填（留 null）。
    每一集要保持在同一行，site_writeback.py 才能自動回寫。
    影片要先改成「不公開」或「公開」，私人影片嵌入後播不了。 */
-window.SERIES_PLAYLIST = "";
+window.SERIES_PLAYLIST = "https://www.youtube.com/playlist?list=PLOisIrOmrjcs";
 window.SERIES_TRAILER = "";
 
 /* 不公開影片，有連結就能看 */
