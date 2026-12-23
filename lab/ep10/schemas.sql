@@ -7,6 +7,7 @@ CREATE SCHEMA followup;
 CREATE SCHEMA reporting;
 
 -- 儀表板帳號只看得到管考，碰不到收案卡
+-- 正式環境要另外設定密碼或憑證，不要寫進這個檔案
 CREATE ROLE dashboard_ro LOGIN;
 GRANT USAGE ON SCHEMA reporting TO dashboard_ro;
 GRANT SELECT ON ALL TABLES IN SCHEMA reporting TO dashboard_ro;

@@ -11,12 +11,13 @@ CREATE TABLE enrollment_events (
   UNIQUE (stream_id, version)      -- 兩個人同時寫第 2 版，只有一個會成功
 );
 
--- 只能往後加，不能改、不能刪
+-- 只能往後加，不能改、不能刪，也不能整張清空
+-- 表的擁有者仍可停用觸發器，正式環境要用另一個帳號寫入
 CREATE OR REPLACE FUNCTION append_only() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
   RAISE EXCEPTION '事件只能往後加，不能改、不能刪';
 END $$;
-CREATE TRIGGER append_only BEFORE UPDATE OR DELETE ON enrollment_events
+CREATE TRIGGER append_only BEFORE UPDATE OR DELETE OR TRUNCATE ON enrollment_events
   FOR EACH STATEMENT EXECUTE FUNCTION append_only();
 
 INSERT INTO enrollment_events (stream_id, version, type, person_token, occurred_on) VALUES

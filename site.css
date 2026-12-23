@@ -6,7 +6,7 @@
   --ink: #171c28; --mute: #4c5566; --line: #cfd6dd; --off: #7f8593;
   --pen: #1f3fbf; --pen-d: #16309a; --pen-l: #e6ebfa; --warn: #8a3d00;
   --sans: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
-  --hand: "LXGW WenKai TC", "Kaiti TC", "BiauKai", "DFKai-SB", var(--sans);
+  --hand: "Iansui", "BiauKai", "DFKai-SB", var(--sans);
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --ease: cubic-bezier(.22, 1, .36, 1);
 }
@@ -32,6 +32,8 @@ code { font: .9em/1.6 var(--mono); font-variant-ligatures: none; background: #e9
 .pen { font-family: var(--hand); color: var(--pen); font-size: 18px; line-height: 1.6; }
 .note { color: var(--mute); margin-top: 18px; }
 .warn { background: #fff0e0; color: var(--warn); padding: 10px 24px; }
+#storage-warn { position: sticky; top: 60px; z-index: 4; }
+#storage-warn:not([hidden]) ~ main .side-in { top: 122px; max-height: calc(100vh - 134px); }
 
 .top { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 0 max(24px, calc((100vw - 1180px) / 2)); height: 60px; background: var(--panel); border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; color: var(--ink); text-decoration: none; white-space: nowrap; }
@@ -146,6 +148,7 @@ caption { text-align: left; font-weight: 700; padding: 0 0 8px; }
 .play svg { width: 20px; height: 20px; fill: currentColor; }
 .play .num { font-weight: 400; }
 .vlinks { font-size: 14px; margin: 8px 0 6px; }
+.vnote { margin: 8px 0 14px; }
 .chap { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
 .chap button, .chap a { display: flex; gap: 12px; width: 100%; min-height: 44px; align-items: center; text-align: left; padding: 6px 2px; background: none; border: 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; line-height: 1.5; }
 .chap button:hover, .chap a:hover { color: var(--pen); }
@@ -157,6 +160,13 @@ caption { text-align: left; font-weight: 700; padding: 0 0 8px; }
 .caution { margin-top: 14px; }
 .caution strong { color: var(--warn); }
 .ep section h3 { margin: 28px 0 6px; }
+details { margin-top: 22px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+summary { padding: 9px 2px; min-height: 44px; font-weight: 700; color: var(--pen); cursor: pointer; }
+summary:hover { color: var(--pen-d); }
+details > :last-child { margin-bottom: 16px; }
+.ep section > details + p { margin-top: 18px; }
+.ep section details .code { margin: 14px 0; }
+dl { margin: 4px 0 0; } dt { font-weight: 700; margin-top: 10px; } dd { margin: 0; }
 .code { margin: 22px 0; background: var(--ink); color: #eef1f6; border-radius: 6px; overflow: hidden; }
 .code figcaption { display: flex; align-items: center; gap: 14px; padding: 4px 6px 4px 16px; border-bottom: 1px solid #384154; font-size: 14px; }
 .code figcaption span:first-child { flex: 1; }
@@ -203,6 +213,9 @@ textarea::placeholder, input::placeholder { color: #667084; opacity: 1; }
 .refs + p { margin-top: 20px; }
 .pn { display: flex; justify-content: space-between; gap: 24px; border-top: 1px solid var(--line); margin-top: 56px; padding-top: 20px; }
 
+/* 手機的捷徑列；桌機的四關側欄本來就固定在旁邊，不需要 */
+.jump { display: none; }
+
 /* 文件庫 */
 .filter { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: end; margin: 28px 0 14px; }
 .filter label { display: grid; gap: 4px; font-size: 14px; }
@@ -227,14 +240,30 @@ textarea::placeholder, input::placeholder { color: #667084; opacity: 1; }
 .rt .c { text-align: center; white-space: nowrap; }
 .rt .sub { display: block; }
 .rt td:last-child { min-width: 15em; }
+.rt td:first-child { white-space: nowrap; }
+.rt td:nth-child(2) { min-width: 8em; }
 .rnote { display: block; white-space: pre-wrap; font-size: 16px; }
 .v-report .tw { margin-top: 36px; }
 .bk { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
 #bk-file:focus-visible + label { outline: 3px solid var(--pen); outline-offset: 2px; }
 #bk-text { max-width: 640px; display: block; margin-bottom: 10px; font-family: var(--mono); font-size: 14px; color: var(--ink); }
+dialog { width: min(560px, calc(100vw - 32px)); padding: 22px 24px; border: 1px solid #8792a2; border-radius: 6px; background: var(--panel); color: var(--ink); }
+dialog::backdrop { background: rgba(23, 28, 40, .5); }
+dialog ul { padding-left: 1.3em; margin: 10px 0 18px; }
+dialog .bk { margin: 0; }
 
 .foot { border-top: 1px solid var(--line); padding: 24px max(24px, calc((100vw - 1180px) / 2)) 40px; color: var(--mute); font-size: 14px; }
 
+/* 筆電常見的矮視窗：側欄收緊，四關都完成時不用捲就看得到「前往下一集」 */
+@media (min-width: 1001px) and (max-height: 780px) {
+  .side-in { top: 66px; max-height: calc(100vh - 70px); }
+  .paper { height: 64px; padding-top: 0; }
+  .paper .trace { height: 62px; }
+  .cks li { padding: 0; }
+  .cks .on .ck span span { display: none; }
+  .ck-n { margin-top: 4px; }
+  .fin { padding: 8px 0 0; }
+}
 @media (max-width: 1000px) {
   .hero { grid-template-columns: 1fr; gap: 20px; align-items: start; }
   .next { width: 100%; max-width: 420px; }
@@ -242,12 +271,17 @@ textarea::placeholder, input::placeholder { color: #667084; opacity: 1; }
   .ep { display: block; }
   .ep-side { margin-top: 56px; }
   .side-in { position: static; max-height: none; overflow: visible; padding: 0; }
+  html { scroll-padding-top: 124px; }
+  .jump { display: flex; position: sticky; top: 60px; z-index: 3; margin: 14px -4px 0; background: var(--bg); border-bottom: 1px solid var(--line); overflow-x: auto; }
+  .jump button { flex: 1 0 auto; min-height: 44px; min-width: 44px; padding: 0 8px; background: none; border: 0; color: var(--pen); }
+  #storage-warn:not([hidden]) ~ main .jump { position: static; }
 }
 @media (max-width: 700px) {
   body { line-height: 1.75; }
   main { padding: 22px 16px 56px; }
   main > section, .two { margin-top: 48px; }
   .top { padding: 0 8px 0 14px; gap: 4px; height: 56px; }
+  .jump, #storage-warn { top: 56px; }
   .brand { font-size: 17px; gap: 0; }
   .brand svg { display: none; }
   .top nav { gap: 0; }
@@ -268,12 +302,16 @@ textarea::placeholder, input::placeholder { color: #667084; opacity: 1; }
   .cases td:last-child { width: auto; min-width: 5.5em; }
   th, td { padding: 9px 8px; }
   .res li { grid-template-columns: 1fr; }
+  .res-m a[href^="#/ep/"] { display: inline-block; min-width: 44px; line-height: 44px; text-align: center; }
   .rh { display: block; }
   .rh .btn { margin-top: 14px; }
   .filter label, .filter select { flex: 1 1 100%; max-width: none; }
   .pn { flex-direction: column; gap: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* 警告出現時多佔一條，跳轉的標題要停在警告下方 */
+html:has(#storage-warn:not([hidden])) { scroll-padding-top: 146px; }
+@media (max-width: 700px) { html:has(#storage-warn:not([hidden])) { scroll-padding-top: 196px; } }
 @media print {
   @page { size: A4; margin: 12mm; }
   body { background: #fff; font-size: 9.5pt; line-height: 1.5; }

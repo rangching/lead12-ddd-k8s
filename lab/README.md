@@ -6,9 +6,10 @@
 
 ## 開始
 
-需要 [uv](https://docs.astral.sh/uv/)。先把 `lab` 複製一份再改，原本那份留著對照。
+需要 [Git](https://git-scm.com/downloads) 和 [uv](https://docs.astral.sh/uv/)。Windows 請用 PowerShell（Docker 裝在 WSL2 裡的人，改在 WSL2 執行）。先把 `lab` 複製一份再改，原本那份留著對照。
 
 ```bash
+cd ~
 git clone https://github.com/rangching/lead12-ddd-k8s.git
 cp -R lead12-ddd-k8s/lab my-lab
 cd my-lab

@@ -27,18 +27,20 @@ def test_app_has_only_the_finished_product():
 
 def test_dockerignore_keeps_secrets_out(here, tmp_path):
     """把假密碼和假名單放進資料夾，看建置時拿不拿得到。"""
+    fakes = (".env", "prod.env", "credentials.json", "id_rsa", "backup.sql", "list.csv", "LIST.XLSX")
     shutil.copytree(here, tmp_path / "app")
-    (tmp_path / "app/.env").write_text("DB_PASSWORD=FAKE\n")
-    (tmp_path / "app/list.csv").write_text("FAKE-001\n")
+    for folder in (tmp_path / "app", tmp_path / "app/src/htsp"):  # 最外層和程式旁邊都放
+        for name in fakes:
+            (folder / name).write_text("FAKE\n")
     tag = f"htsp-ignore-test:{uuid4().hex[:8]}"
     built = docker("build", "-t", tag, "-f", "-", str(tmp_path / "app"), input=f"FROM {IMAGE}\nCOPY . /ctx\n")
     assert built.returncode == 0, built.stderr
     try:
-        found = docker("run", "--rm", tag, "ls", "-A", "/ctx").stdout.split()
+        found = docker("run", "--rm", tag, "find", "/ctx", "-type", "f").stdout
     finally:
         docker("rmi", tag)
-    assert "src" in found
-    assert ".env" not in found and "list.csv" not in found
+    assert "/ctx/src/htsp/server.py" in found
+    assert not [name for name in fakes if f"/{name}\n" in found]
 
 
 def test_password_comes_from_outside():

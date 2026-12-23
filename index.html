@@ -9,7 +9,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23fff3f1'/%3E%3Cpath d='M3 18h7l2 2 4-13 4 17 2-6h7' fill='none' stroke='%23171c28' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap">
+<!-- 先當成列印用的樣式，載到才套用：字型網站沒有回應時，畫面不用等它 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -25,7 +26,7 @@
     <a href="#/report" data-nav="report">報告與備份</a>
   </nav>
 </header>
-<p class="warn" id="storage-warn" hidden>進度沒有存進這個瀏覽器，關掉分頁後就會消失。請先到「報告與備份」下載備份；如果開著無痕模式，請改用一般視窗。</p>
+<p class="warn" id="storage-warn" role="alert" hidden>進度沒有存進這個瀏覽器，關掉分頁後就會消失。請先到「報告與備份」下載備份；如果開著無痕模式，請改用一般視窗。</p>
 <main id="main" tabindex="-1"></main>
 <p class="sr" id="live" role="status" aria-live="polite"></p>
 <footer class="foot">

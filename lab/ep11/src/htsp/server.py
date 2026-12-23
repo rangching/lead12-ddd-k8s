@@ -1,6 +1,6 @@
 """管考更新服務（示意）：/healthz 回報活著嗎，/readyz 回報能接請求嗎。
 
-POST /fault/hang 會模擬程式卡住：程序還在，但 /healthz 開始回 503。
+POST /fault/hang 會模擬程式卡住：行程還在，但 /healthz 開始回 503。
 """
 import json
 import os

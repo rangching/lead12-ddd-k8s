@@ -24,3 +24,8 @@ def test_second_writer_gets_a_conflict(events):
 def test_events_cannot_be_changed(events):
     with pytest.raises(psycopg.errors.RaiseException):
         events.execute("UPDATE enrollment_events SET occurred_on = '2027-03-31' WHERE stream_id = 'S-12'")
+
+
+def test_events_cannot_be_cleared(events):
+    with pytest.raises(psycopg.errors.RaiseException):
+        events.execute("TRUNCATE enrollment_events")
